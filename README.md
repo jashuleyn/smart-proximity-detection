@@ -1,61 +1,106 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Smart Proximity Detection System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A logistics dashboard that checks if delivery locations are within range of warehouses using Flask API and Laravel frontend.
 
-## About Laravel
+## What I Built
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This is a web application for warehouse delivery validation. It calculates the distance between a warehouse and delivery location, then tells you if the delivery is within the service area.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Frontend (Laravel)
+- Clean dashboard interface
+- Form to input delivery coordinates 
+- Interactive map where you can click to set delivery points
+- Results page showing distance and approval status
+- History page tracking all proximity checks
+- Responsive design that works on mobile
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Backend (Flask API)  
+- Microservice that calculates distances using geospatial formulas
+- Takes warehouse and delivery coordinates as input
+- Returns distance in meters and whether it's within range
+- Uses GeoPy library with Haversine formula for accuracy
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Distance Calculation** - Precise distance measurement between two GPS coordinates
+- **Proximity Alerts** - Shows if delivery is approved or needs extended service
+- **Interactive Map** - Click anywhere to set delivery coordinates
+- **Multiple Radius Options** - 100m, 250m, 500m service areas
+- **Real-time Results** - Instant validation when you submit coordinates
+- **Delivery History** - Tracks all checks with timestamps and results
+- **Visual Status** - Green for approved deliveries, red for out of range
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Backend:**
+- Flask (Python) - API microservice
+- GeoPy - Distance calculations
+- Flask-CORS - API access from frontend
 
-## Laravel Sponsors
+**Frontend:**
+- Laravel (PHP) - Main web application  
+- Blade templates - UI views
+- HTTP Client - Consumes Flask API
+- Leaflet.js - Interactive maps
+- OpenStreetMap - Map data
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Deployment:**
+- Render/Heroku - Flask API hosting
+- Standard web hosting - Laravel app
 
-### Premium Partners
+## How It Works
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. Enter delivery coordinates manually or click on the map
+2. Choose service radius (100m to 500m)
+3. Click "Analyze Proximity" 
+4. Flask API calculates exact distance using coordinates
+5. Returns result showing distance and approval status
+6. Laravel displays results with visual indicators
+7. All checks are saved to history
 
-## Contributing
+## API Example
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+curl -X POST http://your-flask-api.com/check_proximity \
+  -H "Content-Type: application/json" \
+  -d '{
+    "warehouse": [14.5995, 120.9842], 
+    "delivery": [14.6000, 120.9850],
+    "radius": 250
+  }'
+```
 
-## Code of Conduct
+Response:
+```json
+{
+  "distance": 426.7,
+  "within_range": true
+}
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## About
 
-## Security Vulnerabilities
+The app has a modern dark theme with:
+- Main dashboard with proximity detection form
+- Interactive map showing warehouse and delivery points  
+- Results page with approval status and distance
+- Service area visualization
+- Analytics showing success rates and delivery history
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Setup
 
-## License
+1. **Flask API:**
+```bash
+pip install flask flask-cors geopy
+python app.py
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+2. **Laravel Frontend:**
+```bash
+composer install
+php artisan serve
+```
+
+3. Update Laravel to point to your Flask API URL
+
+Built this during a web development internship to learn microservice architecture and geospatial calculations.
